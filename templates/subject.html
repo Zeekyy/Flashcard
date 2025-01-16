@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject.name }} - Flashcards</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">{{ subject.name }}</h1>
+        <h2 class="mt-4">Flashcards</h2>
+        <ul class="list-group">
+            {% for flashcard in subject.flashcards %}
+                <li class="list-group-item">
+                    <strong>Q:</strong> {{ flashcard.question }}<br>
+                    <strong>A:</strong> {{ flashcard.answer }}
+                    <div class="mt-2">
+                        <a href="{{ url_for('edit_flashcard', flashcard_id=flashcard.id) }}" class="btn btn-warning btn-sm">Modifier</a>
+                        <form action="{{ url_for('delete_flashcard', flashcard_id=flashcard.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <h2 class="mt-4">Add New Flashcard</h2>
+        <form action="{{ url_for('add_flashcard', subject_id=subject.id) }}" method="POST">
+            <div class="form-group">
+                <input type="text" class="form-control" name="question" placeholder="Enter question" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control" name="answer" placeholder="Enter answer" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Flashcard</button>
+        </form>
+
+        <h2 class="mt-4">Review Flashcards</h2>
+        <a href="{{ url_for('review', subject_id=subject.id) }}" class="btn btn-success">Start Review</a>
+        <button onclick="window.history.back()" class="btn btn-secondary mt-3">Back</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards App</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Flashcards App</h1>
+        <h2 class="mt-4">Subjects</h2>
+        <ul class="list-group">
+            {% for subject in subjects %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="{{ url_for('subject', subject_id=subject.id) }}">{{ subject.name }}</a>
+                    <form action="{{ url_for('delete_subject', subject_id=subject.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <h2 class="mt-4">Add New Subject</h2>
+        <form action="{{ url_for('add_subject') }}" method="POST">
+            <div class="form-group">
+                <input type="text" class="form-control" name="name" placeholder="Enter subject name" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Subject</button>
+        </form>
+        <button onclick="window.history.back()" class="btn btn-secondary mt-3">Back</button>
+    </div>
+</body>
+</html>
